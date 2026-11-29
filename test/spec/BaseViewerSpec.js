@@ -36,6 +36,52 @@ describe('BaseViewer', function() {
   });
 
 
+  it('should allow eager module to register listener via bpmnjs.on', function() {
+
+    // given
+    const listener = spy();
+
+    function Custom(bpmnjs) {
+      bpmnjs.on('custom.event', listener);
+    }
+
+    const customModule = {
+      __init__: [ 'custom' ],
+      custom: [ 'type', Custom ]
+    };
+
+    // when
+    const viewer = new BaseViewer({ additionalModules: [ customModule ] });
+
+    viewer.get('eventBus').fire('custom.event');
+
+    // then
+    expect(listener).to.have.been.calledOnce;
+  });
+
+
+  it('should notify eager module about diagram.init', function() {
+
+    // given
+    const listener = spy();
+
+    function Custom(bpmnjs) {
+      bpmnjs.on('diagram.init', listener);
+    }
+
+    const customModule = {
+      __init__: [ 'custom' ],
+      custom: [ 'type', Custom ]
+    };
+
+    // when
+    new BaseViewer({ additionalModules: [ customModule ] });
+
+    // then
+    expect(listener).to.have.been.calledOnce;
+  });
+
+
   describe('#getModule', function() {
 
     it('should allow override with context', function() {
