@@ -85,11 +85,11 @@ export function testViewer(viewer: BaseViewer) {
     });
 
   viewer.saveXML({ format: true, preamble: false })
-    .then(({ xml, error }) => {
+    .then(({ xml, warnings, error }) => {
       if (error) {
         console.log(error);
       } else {
-        console.log(xml);
+        console.log(xml, warnings?.map(({ message, element }) => [ message, element?.id ]));
       }
     })
     .catch(error => {
@@ -162,11 +162,11 @@ export function testViewer(viewer: BaseViewer) {
     console.log(definitions);
   });
 
-  viewer.on<SaveXMLDoneEvent>('saveXML.done', ({ error, xml }) => {
+  viewer.on<SaveXMLDoneEvent>('saveXML.done', ({ error, xml, warnings }) => {
     if (error) {
       console.error(error);
     } else {
-      console.log(xml);
+      console.log(xml, warnings?.map(({ message }) => message));
     }
   });
 
