@@ -1273,6 +1273,57 @@ describe('Viewer', function() {
     });
 
 
+    it('should export XML with warnings', function() {
+
+      // given
+      var xml = require('../fixtures/bpmn/simple.bpmn');
+
+      var viewer, doneEvent;
+
+      return createViewer(container, Viewer, xml).then(function(result) {
+
+        viewer = result.viewer;
+
+        var task = viewer.get('elementRegistry').get('Task_1').businessObject;
+
+        task.$attrs[ 'foo:bar' ] = 'value';
+
+        viewer.on('saveXML.done', function(event) {
+          doneEvent = event;
+        });
+
+        // when
+        return viewer.saveXML();
+      }).then(function(result) {
+
+        // then
+        expect(result.xml).not.to.contain('foo:bar');
+
+        expect(result.warnings).to.have.length(1);
+        expect(result.warnings[0].message).to.eql('missing namespace information for <foo:bar=value>');
+
+        expect(doneEvent.warnings).to.equal(result.warnings);
+      });
+    });
+
+
+    it('should export XML without warnings', function() {
+
+      // given
+      var xml = require('../fixtures/bpmn/simple.bpmn');
+
+      return createViewer(container, Viewer, xml).then(function(result) {
+
+        // when
+        return result.viewer.saveXML();
+      }).then(function(result) {
+
+        // then
+        expect(result.warnings).to.be.empty;
+      });
+    });
+
+
     it('should emit <saveXML.*> events', function() {
 
       var xml = require('../fixtures/bpmn/simple.bpmn');
@@ -1313,7 +1364,7 @@ describe('Viewer', function() {
         expect(events).to.eql([
           [ 'saveXML.start', [ 'definitions' ] ],
           [ 'saveXML.serialized', [ 'xml' ] ],
-          [ 'saveXML.done', [ 'xml' ] ]
+          [ 'saveXML.done', [ 'xml', 'warnings' ] ]
         ]);
       });
     });
