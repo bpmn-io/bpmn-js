@@ -22,7 +22,7 @@ jobs:
     - name: Install dependencies
       run: npm ci
     - name: Setup project
-      uses: bpmn-io/actions/setup@eb6bc0e297d80fa1c7c7404315175df600e43672 # latest
+      uses: bpmn-io/actions/setup@e0bdf041a43452c080ceb29d7407e672a4541087 # latest
     - name: Build (with coverage)
       if: matrix.browser == 'ChromeHeadless'
       env:
@@ -63,7 +63,7 @@ jobs:
     - name: Install dependencies
       run: npm ci
     - name: Setup project
-      uses: bpmn-io/actions/setup@eb6bc0e297d80fa1c7c7404315175df600e43672 # latest
+      uses: bpmn-io/actions/setup@e0bdf041a43452c080ceb29d7407e672a4541087 # latest
     - name: Build
       env:
         TEST_BROWSERS: ${{ matrix.browser }}
