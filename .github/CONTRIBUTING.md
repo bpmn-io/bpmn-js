@@ -33,13 +33,13 @@ Learn how to set up the project locally, make changes, and contribute bug fixes 
 
 ### Setup the Project
 
-The project development runs on top of the [diagram-js](https://github.com/bpmn-io/diagram-js) `develop` branch. The following code snippet sets up both libraries linking diagram-js to bpmn-js.
+The project development runs on top of the [diagram-js](https://github.com/bpmn-io/diagram-js) `main` branch. The following code snippet sets up both libraries linking diagram-js to bpmn-js.
 
 ```sh
 mkdir bpmn.io
 cd bpmn.io
 
-git clone git@github.com:bpmn-io/diagram-js.git -b develop
+git clone git@github.com:bpmn-io/diagram-js.git
 (cd diagram-js && npm i)
 
 git clone git@github.com:bpmn-io/bpmn-js.git
@@ -80,7 +80,7 @@ Create a [pull request](#create-a-pull-request) if you would like to have an in-
 
 ### Adhere to the Unit Test Style
 
-In order to retrieve a sign-off for your contribution, it needs to be sufficiently and well tested. Please structure your unit tests into __given__, __when__ and __then__ ([ModelerSpec example](https://github.com/bpmn-io/bpmn-js/blob/develop/test/spec/ModelerSpec.js#L116), [ResizeBehaviorSpec example](https://github.com/bpmn-io/bpmn-js/blob/develop/test/spec/features/modeling/behavior/ResizeBehaviorSpec.js#L38)). To increase overall readability and understandability please also leave two empty lines before `describe(...)`, `it(...)` or _setup_ blocks on the same indentation level ([ModelerSpec example](https://github.com/bpmn-io/bpmn-js/blob/develop/test/spec/ModelerSpec.js#L49), [ResizeBehaviorSpec example](https://github.com/bpmn-io/bpmn-js/blob/develop/test/spec/features/modeling/behavior/ResizeBehaviorSpec.js#L36)).
+In order to retrieve a sign-off for your contribution, it needs to be sufficiently and well tested. Please structure your unit tests into __given__, __when__ and __then__ ([ModelerSpec example](https://github.com/bpmn-io/bpmn-js/blob/main/test/spec/ModelerSpec.js#L116), [ResizeBehaviorSpec example](https://github.com/bpmn-io/bpmn-js/blob/main/test/spec/features/modeling/behavior/ResizeBehaviorSpec.js#L38)). To increase overall readability and understandability please also leave two empty lines before `describe(...)`, `it(...)` or _setup_ blocks on the same indentation level ([ModelerSpec example](https://github.com/bpmn-io/bpmn-js/blob/main/test/spec/ModelerSpec.js#L49), [ResizeBehaviorSpec example](https://github.com/bpmn-io/bpmn-js/blob/main/test/spec/features/modeling/behavior/ResizeBehaviorSpec.js#L36)).
 
 ### Create a Pull Request
 
