@@ -75,5 +75,4 @@ describe('modeling/behavior/util - LabelLayoutUtil#getLabelAdjustment', function
 
   });
 
-
 });

@@ -513,6 +513,7 @@ describe('draw - bpmn renderer', function() {
     });
   });
 
+
   it('should render ad-hoc marker centered on expanded subprocess', function() {
     var xml = require('../../fixtures/bpmn/draw/activity-markers-simple.bpmn');
 
@@ -744,6 +745,7 @@ describe('draw - bpmn renderer', function() {
           }
         }));
 
+
         it('should not fill multiple parallel events', inject(function(elementRegistry) {
 
           // given
@@ -771,6 +773,7 @@ describe('draw - bpmn renderer', function() {
     var testModules = [ coreModule, rendererModule ];
 
     beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
+
 
     describe('circle', function() {
 
@@ -1010,6 +1013,7 @@ describe('draw - bpmn renderer', function() {
           expect(svgAttr(element, 'stroke-width')).not.to.equal('9000');
         });
       }));
+
     });
 
   });

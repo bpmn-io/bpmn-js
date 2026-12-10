@@ -103,7 +103,6 @@ describe('features/modeling/behavior - LabelBehavior', function() {
       expect(getBusinessObject(event).get('name')).not.to.exist;
     }));
 
-
   });
 
 

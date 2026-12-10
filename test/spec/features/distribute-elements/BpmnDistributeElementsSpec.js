@@ -92,7 +92,6 @@ describe('features/distribute-elements', function() {
 
       beforeEach(bootstrapModeler(xml, { modules: testModules }));
 
-
       beforeEach(inject(function(elementRegistry) {
         elements = elementRegistry.filter(function(element) {
           return element.parent;
@@ -134,6 +133,7 @@ describe('features/distribute-elements', function() {
           });
         })
       );
+
     });
 
 
@@ -143,7 +143,6 @@ describe('features/distribute-elements', function() {
           elements;
 
       beforeEach(bootstrapModeler(xml, { modules: testModules }));
-
 
       beforeEach(inject(function(elementRegistry) {
         elements = elementRegistry.filter(function(element) {
@@ -174,7 +173,9 @@ describe('features/distribute-elements', function() {
         expect(distributedElements).to.have.length(3);
         expect(distributedElements).to.have.members(participants);
       }));
+
     });
+
   });
 
 });

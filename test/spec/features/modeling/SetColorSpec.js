@@ -345,6 +345,7 @@ describe('features/modeling - set color', function() {
       // then
       expect(subprocessDi.get('background-color')).not.to.exist;
     }));
+
   });
 
 
@@ -382,6 +383,7 @@ describe('features/modeling - set color', function() {
         expect(targetDi.label).not.to.exist;
       }
     ));
+
   });
 
 

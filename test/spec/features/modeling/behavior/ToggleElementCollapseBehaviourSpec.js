@@ -105,7 +105,6 @@ describe('features/modeling - collapse and expand elements', function() {
 
     describe('resizing', function() {
 
-
       it('ignors hidden children',
         inject(function(elementRegistry, bpmnReplace, eventBus) {
 
@@ -500,6 +499,7 @@ describe('features/modeling - collapse and expand elements', function() {
       );
 
     });
+
   });
 
 
@@ -613,7 +613,6 @@ describe('features/modeling - collapse and expand elements', function() {
     });
 
   });
-
 
 });
 

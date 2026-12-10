@@ -211,6 +211,7 @@ describe('features/interaction-events', function() {
         expectToHaveChildren(HIT_CLICK_STROKE_CLS, 0, collapsedSubProcess);
       })
     );
+
   });
 
 });

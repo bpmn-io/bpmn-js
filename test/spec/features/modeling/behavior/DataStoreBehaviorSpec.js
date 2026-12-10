@@ -104,6 +104,7 @@ describe('features/modeling/behavior - data store', function() {
 
       beforeEach(bootstrapModeler(processDiagramXML, { modules: testModules }));
 
+
       it('should create DataStoreReference on collaboration if first participant is an empty pool',
         inject(function(elementRegistry, modeling) {
 
@@ -130,6 +131,7 @@ describe('features/modeling/behavior - data store', function() {
           expect(dataStoreReference.dataStoreRef).not.to.exist;
         })
       );
+
     });
 
   });
@@ -350,9 +352,11 @@ describe('features/modeling/behavior - data store', function() {
 
 
   describe('process', function() {
+
     var processDiagramXML = require('./DataStoreBehavior.process.bpmn');
 
     beforeEach(bootstrapModeler(processDiagramXML, { modules: testModules }));
+
 
     it('should not update parent on subprocess delete', inject(
       function(elementRegistry, eventBus, modeling) {
@@ -378,6 +382,7 @@ describe('features/modeling/behavior - data store', function() {
   describe('collaboration', function() {
 
     describe('update parent on participant removed', function() {
+
       var processDiagramXML = require('./DataStoreBehavior.remove-participant.bpmn');
 
       var dataStoreReferenceBo,
@@ -533,6 +538,7 @@ describe('features/modeling/behavior - data store', function() {
         // then
         expect(dataStoreShape.businessObject.$parent).to.eql(participant.businessObject.processRef);
       }));
+
     });
 
   });

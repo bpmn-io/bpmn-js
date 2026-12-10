@@ -575,6 +575,7 @@ describe('features/modeling/behavior - fix hover', function() {
         ));
 
       });
+
     });
 
 

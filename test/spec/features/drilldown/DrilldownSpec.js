@@ -296,6 +296,7 @@ describe('features - drilldown', function() {
 
     beforeEach(bootstrapModeler(collaborationXML, { modules: testModules }));
 
+
     describe('Overlays', function() {
 
       it('should show overlay', inject(function(elementRegistry, overlays) {
@@ -519,6 +520,7 @@ describe('features - drilldown', function() {
 
     beforeEach(bootstrapModeler(legacyXML, { modules: testModules }));
 
+
     it('should import collapsed subprocess', inject(function(canvas) {
 
       // when
@@ -577,7 +579,9 @@ describe('features - drilldown', function() {
       // then
       await expectToBeAccessible(container);
     }));
+
   });
+
 });
 
 
@@ -685,6 +689,7 @@ describe('features/drilldown - integration', function() {
       expect(error).not.to.exist;
       expect(warnings).to.be.empty;
     });
+
   });
 
 });

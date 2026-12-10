@@ -17,6 +17,7 @@ import emptyProcessXML from 'test/fixtures/bpmn/collaboration/process-empty.bpmn
 
 
 describe('features/modeling - di ordering', function() {
+
   var testModules = [ coreModule, modelingModule ];
 
   describe('boundary events', function() {
@@ -38,6 +39,7 @@ describe('features/modeling - di ordering', function() {
       // then
       return expectDiOrder([ 'Process_1', task1.id, task2.id, event.id ]);
     });
+
   });
 
 
@@ -78,6 +80,7 @@ describe('features/modeling - di ordering', function() {
         messageFlow2.id
       ]);
     });
+
   });
 
 
@@ -138,13 +141,16 @@ describe('features/modeling - di ordering', function() {
         task1.id,
       ]);
     });
+
   });
 
 
   describe('wrong ordering in xml', function() {
+
     var diagramXML = require('./wrong-di-order.bpmn');
 
     beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
+
 
     it('should correctly order di elements on export', function() {
 

@@ -20,6 +20,7 @@ describe('features/move - drop', function() {
 
     beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
 
+
     it('should update parent', inject(function(elementRegistry, modeling) {
 
       // given
@@ -102,6 +103,7 @@ describe('features/move - drop', function() {
   describe('recursion', function() {
 
     beforeEach(bootstrapModeler(diagramXML2, { modules: testModules }));
+
 
     it('should update parent', inject(function(elementRegistry, modeling) {
 

@@ -21,6 +21,7 @@ describe('features - drilldown', function() {
 
   beforeEach(bootstrapModeler(multiLayerXML, { modules: testModules }));
 
+
   describe('navigation - collaboration', function() {
 
     var process, participant;

@@ -71,6 +71,7 @@ describe('NavigatedViewer', function() {
 
       expect(actualActions).to.eql(expectedActions);
     });
+
   });
 
 
@@ -101,6 +102,7 @@ describe('NavigatedViewer', function() {
         expect(viewer.get('moveCanvas')).to.exist;
       });
     });
+
   });
 
 

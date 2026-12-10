@@ -23,6 +23,7 @@ describe('features - BPMN search provider', function() {
 
 
   describe('collaboration', function() {
+
     var diagramXML = require('./bpmn-search-collaboration.bpmn');
 
     beforeEach(bootstrapViewer(diagramXML, { modules: testModules }));

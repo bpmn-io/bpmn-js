@@ -85,6 +85,7 @@ describe('features/popup-menu - replace menu provider', function() {
       expect(description).to.exist;
       expect(description.textContent).to.eql('foo');
     }));
+
   });
 
 
@@ -755,16 +756,19 @@ describe('features/popup-menu - replace menu provider', function() {
         expect(is(newLoopCharacteristics, 'bpmn:StandardLoopCharacteristics')).to.be.true;
         expect(newLoopCharacteristics.isSequential).to.be.undefined;
       }));
+
     });
 
 
     describe('non-interrupting toggle', function() {
+
       beforeEach(bootstrapModeler(diagramXMLReplace,{
         modules: Object.assign(testModules, camundaModdleModule),
         moddleExtensions: {
           camunda: camundaPackage
         }
       }));
+
 
       describe('start events', function() {
 
@@ -919,6 +923,7 @@ describe('features/popup-menu - replace menu provider', function() {
         expect(is(loopCharacteristics, 'bpmn:MultiInstanceLoopCharacteristics')).to.be.true;
         expect(loopCharacteristics.isSequential).to.be.false;
       }));
+
     });
 
   });
@@ -927,6 +932,7 @@ describe('features/popup-menu - replace menu provider', function() {
   describe('replacing', function() {
 
     beforeEach(bootstrapModeler(diagramXMLMarkers, { modules: testModules }));
+
 
     it('should retain the loop characteristics', inject(function(elementRegistry) {
 
@@ -1118,6 +1124,7 @@ describe('features/popup-menu - replace menu provider', function() {
         expect(interruptingEvent.businessObject.isInterrupting, 'isInterrupting').to.be.true;
       })
     );
+
   });
 
 
@@ -1126,6 +1133,7 @@ describe('features/popup-menu - replace menu provider', function() {
     describe('events', function() {
 
       beforeEach(bootstrapModeler(diagramXMLReplace, { modules: testModules }));
+
 
       it('should contain all except the current one',
         inject(function(elementRegistry) {
@@ -1528,6 +1536,7 @@ describe('features/popup-menu - replace menu provider', function() {
 
       beforeEach(bootstrapModeler(diagramXMLReplace, { modules: testModules }));
 
+
       it('should contain all boundary events (except for cancel and currently active) for an interrupting boundary event',
         inject(function(elementRegistry) {
 
@@ -1792,6 +1801,7 @@ describe('features/popup-menu - replace menu provider', function() {
 
       beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
 
+
       describe('subprocess', function() {
 
         it('options do not include subprocess itself', inject(function(elementRegistry) {
@@ -1927,6 +1937,7 @@ describe('features/popup-menu - replace menu provider', function() {
       var diagramXML = require('./ReplaceMenuProvider.collapsedSubProcess.bpmn');
 
       beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
+
 
       describe('collapsed subprocess', function() {
 
@@ -2225,11 +2236,11 @@ describe('features/popup-menu - replace menu provider', function() {
       const container = getMenuContainer();
       await expectToBeAccessible(container);
     }));
+
   });
 
 
   describe('integration', function() {
-
 
     describe('default flows', function() {
 
@@ -2995,6 +3006,7 @@ describe('features/popup-menu - replace menu provider', function() {
         expect(is(eventDefinition, 'bpmn:LinkEventDefinition')).to.be.true;
         expect(eventDefinition.name, 'name is not set').to.eql('');
       }));
+
     });
 
   });

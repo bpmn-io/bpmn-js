@@ -17,6 +17,7 @@ describe('features/align-elements', function() {
 
   beforeEach(bootstrapModeler(basicXML, { modules: testModules }));
 
+
   describe('integration', function() {
 
     it('should align to the left', inject(function(elementRegistry, alignElements) {
@@ -180,6 +181,7 @@ describe('features/align-elements', function() {
         expect(child.y).to.equal(initialRelativePosition.y + child.parent.y);
       })
     );
+
   });
 
 });

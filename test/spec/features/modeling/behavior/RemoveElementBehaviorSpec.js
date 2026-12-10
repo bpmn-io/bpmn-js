@@ -15,7 +15,6 @@ describe('features/modeling - remove element behavior', function() {
 
   describe('combine sequence flow when deleting element', function() {
 
-
     describe('parallel connections', function() {
 
       var processDiagramXML = require('./RemoveElementBehavior.bpmn');

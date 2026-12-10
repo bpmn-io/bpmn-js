@@ -332,6 +332,7 @@ describe('features/auto-resize', function() {
       modules: testModules
     }));
 
+
     it('should auto-resize after moving children', inject(function(elementRegistry, modeling) {
 
       // given

@@ -90,6 +90,7 @@ describe('features/modeling - layout', function() {
             { original: { x: 375, y: 300 }, x: 200, y: 300 }
           ]);
         });
+
       });
 
 
@@ -160,7 +161,9 @@ describe('features/modeling - layout', function() {
             { original: { x: 375, y: 560 }, x: 375, y: 660 }
           ]);
         });
+
       });
+
     });
 
 
@@ -331,6 +334,7 @@ describe('features/modeling - layout', function() {
           ]);
         }
       ));
+
     });
 
   });
@@ -407,6 +411,7 @@ describe('features/modeling - layout', function() {
             { x: 260, y: 270 }
           ]);
         });
+
       });
 
 
@@ -477,7 +482,9 @@ describe('features/modeling - layout', function() {
             { x: 435, y: 430 }
           ]);
         });
+
       });
+
     });
 
 
@@ -1251,6 +1258,7 @@ describe('features/modeling - layout', function() {
         { x: expectedX, y: target.y }
       ]);
     });
+
   });
 
 
@@ -1367,5 +1375,7 @@ describe('features/modeling - layout', function() {
         { x: target.x, y: expectedY }
       ]);
     });
+
   });
+
 });

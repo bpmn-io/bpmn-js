@@ -32,7 +32,6 @@ describe('import - groups', function() {
       });
     });
 
-
   });
 
 });

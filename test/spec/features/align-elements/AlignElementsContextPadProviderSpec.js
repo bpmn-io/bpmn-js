@@ -86,6 +86,7 @@ describe('features/align-elements - context pad', function() {
       expect(popupMenu.isOpen()).to.be.true;
     })
   );
+
 });
 
 

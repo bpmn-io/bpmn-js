@@ -32,6 +32,7 @@ describe('features/modeling - #removeShape', function() {
       // then
       expect(task.$parent).to.be.null;
     }));
+
   });
 
 
@@ -51,6 +52,7 @@ describe('features/modeling - #removeShape', function() {
       // then
       expect(task.$parent).to.eql(parent);
     }));
+
   });
 
 
@@ -70,6 +72,7 @@ describe('features/modeling - #removeShape', function() {
       // then
       expect(task.$parent).to.be.null;
     }));
+
   });
 
 });

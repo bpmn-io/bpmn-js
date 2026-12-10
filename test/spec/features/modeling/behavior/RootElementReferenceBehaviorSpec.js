@@ -520,6 +520,7 @@ describe('features/modeling - root element reference behavior', function() {
 
 
       describe('modeling#updateProperties', function() {
+
         forEach([
           'ReceiveTask_noRef',
           'SendTask_noRef'
@@ -531,7 +532,6 @@ describe('features/modeling - root element reference behavior', function() {
               rootElement;
 
           describe('should add on modeling#updateProperties', function() {
-
 
             beforeEach(inject(function(bpmnFactory, elementRegistry, modeling) {
 
@@ -575,6 +575,7 @@ describe('features/modeling - root element reference behavior', function() {
               // then
               expect(hasRootElement(rootElement)).to.be.true;
             }));
+
           });
 
 
@@ -604,10 +605,12 @@ describe('features/modeling - root element reference behavior', function() {
             expect(bo.get('messageRef')).to.eq(message);
           }));
         });
+
       });
 
 
       describe('modeling#updateModdleProperties', function() {
+
         forEach([
           'ReceiveTask_noRef',
           'SendTask_noRef'
@@ -620,7 +623,6 @@ describe('features/modeling - root element reference behavior', function() {
 
 
           describe('should add message to root elements', function() {
-
 
             beforeEach(inject(function(bpmnFactory, elementRegistry, modeling) {
 
@@ -665,6 +667,7 @@ describe('features/modeling - root element reference behavior', function() {
               // then
               expect(hasRootElement(rootElement)).to.be.true;
             }));
+
           });
 
 
@@ -694,7 +697,9 @@ describe('features/modeling - root element reference behavior', function() {
             expect(bo.get('messageRef')).to.eq(message);
           }));
         });
+
       });
+
     });
 
   });
@@ -803,6 +808,7 @@ describe('features/modeling - root element reference behavior', function() {
           expect(copiedRootElement).to.equal(rootElement);
         });
       });
+
     });
 
   });

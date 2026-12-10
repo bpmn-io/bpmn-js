@@ -431,6 +431,7 @@ describe('Viewer', function() {
       viewer.destroy();
     });
 
+
     it('should override default modules', function() {
 
       // given
@@ -1006,6 +1007,7 @@ describe('Viewer', function() {
       });
 
     });
+
   });
 
 
@@ -1771,6 +1773,7 @@ describe('Viewer', function() {
         expect(result).to.equal('bar');
       });
     });
+
   });
 
 
@@ -1826,6 +1829,7 @@ describe('Viewer', function() {
         expect(result).not.to.exist;
       });
     });
+
   });
 
 
@@ -1875,6 +1879,7 @@ describe('Viewer', function() {
         expect(resizedSpy).to.have.been.called;
       });
     });
+
   });
 
 
@@ -1898,6 +1903,7 @@ describe('Viewer', function() {
         expect(viewer._container.parentNode).not.to.exist;
       });
     });
+
   });
 
 

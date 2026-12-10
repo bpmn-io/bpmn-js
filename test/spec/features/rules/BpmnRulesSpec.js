@@ -142,6 +142,7 @@ describe('features/modeling/rules - BpmnRules', function() {
           expectCanCreate(dataStoreReference, 'Collaboration', false);
         })
       );
+
     });
 
   });
@@ -773,6 +774,7 @@ describe('features/modeling/rules - BpmnRules', function() {
     it('drop BoundaryEvent -> Task', function() {
       expectCanDrop('BoundaryEvent_on_SubProcess', 'Task_in_OtherProcess', false);
     });
+
   });
 
 
@@ -918,6 +920,7 @@ describe('features/modeling/rules - BpmnRules', function() {
         compensationAssociation: true
       });
     });
+
   });
 
 
@@ -1468,6 +1471,7 @@ describe('features/modeling/rules - BpmnRules', function() {
           move: true
         });
       }));
+
     });
 
 
@@ -1492,6 +1496,7 @@ describe('features/modeling/rules - BpmnRules', function() {
           move: true
         });
       }));
+
     });
 
   });
@@ -1502,6 +1507,7 @@ describe('features/modeling/rules - BpmnRules', function() {
     var testXML = require('./BpmnRules.multiSelectionPools.bpmn');
 
     beforeEach(bootstrapModeler(testXML, { modules: testModules }));
+
 
     it('is allowed across pools when parent does not change', inject(function(elementRegistry) {
 
@@ -1570,6 +1576,7 @@ describe('features/modeling/rules - BpmnRules', function() {
         });
       }
     ));
+
   });
 
 
@@ -1742,6 +1749,7 @@ describe('features/modeling/rules - BpmnRules', function() {
         });
       })
     );
+
   });
 
 
@@ -2034,6 +2042,7 @@ describe('features/modeling/rules - BpmnRules', function() {
     var testXML = require('./BpmnRules.groups.bpmn');
 
     beforeEach(bootstrapModeler(testXML, { modules: testModules }));
+
 
     describe('should resize', function() {
 

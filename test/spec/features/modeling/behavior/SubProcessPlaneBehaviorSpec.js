@@ -369,6 +369,7 @@ describe('features/modeling/behavior - subprocess planes', function() {
           expect(canvas.findRoot(planeId(collapsedSubProcess))).to.exist;
         }
       ));
+
     });
 
 
@@ -410,6 +411,7 @@ describe('features/modeling/behavior - subprocess planes', function() {
         replaceModule
       ]
     }));
+
 
     it('should recursively remove diagrams', inject(function(elementRegistry, modeling, bpmnjs) {
 

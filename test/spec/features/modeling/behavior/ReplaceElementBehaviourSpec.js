@@ -160,7 +160,6 @@ describe('features/modeling - replace element behavior', function() {
 
       describe('normal', function() {
 
-
         it('should unclaim ID and claim same ID with new element',
           inject(function(elementRegistry, bpmnReplace) {
 
@@ -492,6 +491,7 @@ describe('features/modeling - replace element behavior', function() {
       }));
 
     });
+
   });
 
 
@@ -578,5 +578,7 @@ describe('features/modeling - replace element behavior', function() {
         expect(createdEvent.businessObject.get('isInterrupting')).to.be.true;
       })
     );
+
   });
+
 });

@@ -173,7 +173,6 @@ describe('Modeler', function() {
   });
 
 
-  // eslint-disable-next-line mocha/consistent-spacing-between-blocks
   !collectTranslations && describe('translate support', function() {
 
     var xml = require('../fixtures/bpmn/simple.bpmn');
@@ -383,6 +382,7 @@ describe('Modeler', function() {
         expect(xml).not.to.contain('di="[object Object]"');
       });
     });
+
   });
 
 
@@ -410,6 +410,7 @@ describe('Modeler', function() {
         expect(canvasConfig.deferUpdate).to.be.true;
       });
     });
+
   });
 
 
@@ -479,6 +480,7 @@ describe('Modeler', function() {
         expect(moddle.ids.assigned('Task_1')).to.eql(task);
       });
     });
+
   });
 
 
@@ -921,6 +923,7 @@ describe('Modeler', function() {
 
   });
 
+
   describe('resize text element and preserve width', function() {
 
     var diagramXML = require('../fixtures/bpmn/simple.bpmn');
@@ -948,6 +951,7 @@ describe('Modeler', function() {
       const updatedLabel = elementRegistry.get(label.id);
       expect(updatedLabel.width).to.closeTo(105, 3);
     });
+
 
     it('should adapt width of StartEvent label when text is changed and resized vertically', async function() {
 
@@ -1048,7 +1052,6 @@ describe('Modeler', function() {
     });
 
   });
-
 
 });
 

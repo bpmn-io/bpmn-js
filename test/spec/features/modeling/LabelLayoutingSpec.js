@@ -78,6 +78,7 @@ describe('modeling - label layouting', function() {
       modules: testModules
     }));
 
+
     describe('on segment move', function() {
 
       it('left - no relayout', inject(function(elementRegistry, connectionSegmentMove, dragging) {

@@ -101,6 +101,7 @@ describe('features/modeling - append text-annotation', function() {
       expect(annotationShape.height).to.eql(40);
     }));
 
+
     it('and stick with right size', inject(function(elementRegistry, elementFactory, modeling) {
 
       // given
@@ -116,6 +117,7 @@ describe('features/modeling - append text-annotation', function() {
       expect(annotationShape.width).to.eql(newBounds.width);
       expect(annotationShape.height).to.eql(40);
     }));
+
   });
 
 

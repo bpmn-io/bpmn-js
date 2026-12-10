@@ -12,7 +12,6 @@ import {
 
 describe('import - model wiring', function() {
 
-
   describe('basics', function() {
 
     var xml = require('../../fixtures/bpmn/import/process.bpmn');

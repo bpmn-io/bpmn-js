@@ -347,6 +347,7 @@ describe('modeling/behavior - AdaptiveLabelPositioningBehavior', function() {
       modules: testModules
     }));
 
+
     describe('on boundary label creation', function() {
 
       it('should NOT create label onto host', inject(

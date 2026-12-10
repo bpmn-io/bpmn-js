@@ -19,6 +19,7 @@ describe('features/modeling - Toggle Collapse Connection Behavior', function() {
 
   beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
 
+
   describe('Subprocess', function() {
 
     it('should reconnect flows on collapse', inject(function(elementRegistry, modeling) {

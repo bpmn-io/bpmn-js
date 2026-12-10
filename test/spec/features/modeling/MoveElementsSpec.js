@@ -222,6 +222,7 @@ describe('features/modeling - move elements', function() {
       ]
     }));
 
+
     it('should keep when moving source flow object', inject(function(elementRegistry, modeling) {
 
       // given
@@ -254,6 +255,7 @@ describe('features/modeling - move elements', function() {
       expect(elementRegistry.get(connectionSequenceFlow_D.id)).to.exist;
       expect(elementRegistry.get(connectionSequenceFlow_E.id)).to.exist;
     }));
+
   });
 
 
@@ -267,6 +269,7 @@ describe('features/modeling - move elements', function() {
         modelingModule
       ]
     }));
+
 
     it('should properly adjust connection', inject(function(elementRegistry, modeling) {
 
@@ -289,6 +292,7 @@ describe('features/modeling - move elements', function() {
       // then
       expect(sequenceFlow).to.have.waypoints(expectedWaypoints);
     }));
+
   });
 
 });

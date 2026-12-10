@@ -144,6 +144,7 @@ describe('features/modeling - layout message flows', function() {
           ]);
         })
       );
+
     });
 
 
@@ -167,6 +168,7 @@ describe('features/modeling - layout message flows', function() {
           ]);
         })
       );
+
     });
 
 
@@ -450,6 +452,7 @@ describe('features/modeling - vertical layout message flows', function() {
           ]);
         })
       );
+
     });
 
 
@@ -473,6 +476,7 @@ describe('features/modeling - vertical layout message flows', function() {
           ]);
         })
       );
+
     });
 
 

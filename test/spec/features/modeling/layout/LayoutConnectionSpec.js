@@ -397,6 +397,7 @@ describe('features/modeling - layout connection', function() {
           expect(task2.incoming[0].waypoints).to.deep.eql(waypointsPreview);
         })
       );
+
     });
 
 
@@ -449,6 +450,7 @@ describe('features/modeling - layout connection', function() {
           expect(newWaypoints).to.deep.eql(waypointsPreview);
         })
       );
+
     });
 
 
@@ -483,6 +485,7 @@ describe('features/modeling - layout connection', function() {
       );
 
     });
+
   });
 
 });

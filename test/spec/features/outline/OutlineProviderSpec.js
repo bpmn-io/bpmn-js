@@ -20,6 +20,7 @@ import {
 } from 'min-dom';
 
 describe('features/outline - outline provider', function() {
+
   var testModules = [
     coreModule,
     modelingModule,
@@ -28,6 +29,7 @@ describe('features/outline - outline provider', function() {
 
 
   beforeEach(bootstrapModeler(diagramXml, { modules: testModules }));
+
 
   describe('should provide outline for', function() {
 
@@ -202,4 +204,5 @@ describe('features/outline - outline provider', function() {
     });
 
   });
+
 });

@@ -96,6 +96,7 @@ describe('features/modeling/behavior - subprocess start event', function() {
 
           expect(startEvents).to.have.length(0);
         }));
+
     });
 
 

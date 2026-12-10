@@ -670,6 +670,7 @@ describe('features - label-editing', function() {
           expect(directEditing.isActive()).to.be.true;
         });
 
+
         it('on SubProcess creation', function() {
 
           // when
@@ -678,6 +679,7 @@ describe('features - label-editing', function() {
           // then
           expect(directEditing.isActive()).to.be.true;
         });
+
 
         it('on AdHocSubProcess creation', function() {
 
@@ -689,6 +691,7 @@ describe('features - label-editing', function() {
         });
 
       });
+
 
       describe('should NOT activate', function() {
 
@@ -753,7 +756,6 @@ describe('features - label-editing', function() {
           // then
           expect(directEditing.isActive()).to.be.false;
         });
-
 
       });
 

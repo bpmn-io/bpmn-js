@@ -35,7 +35,6 @@ describe('modeling/behavior - ArtifactBehavior', function() {
       ]
     }));
 
-
     beforeEach(inject(function(dragging) {
       dragging.setOptions({ manual: true });
     }));
@@ -126,7 +125,6 @@ describe('modeling/behavior - ArtifactBehavior', function() {
       ]
     }));
 
-
     beforeEach(inject(function(dragging) {
       dragging.setOptions({ manual: true });
     }));
@@ -185,7 +183,6 @@ describe('modeling/behavior - ArtifactBehavior', function() {
         moveModule
       ]
     }));
-
 
     beforeEach(inject(function(dragging) {
       dragging.setOptions({ manual: true });
