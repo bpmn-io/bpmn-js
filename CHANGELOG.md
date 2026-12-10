@@ -8,6 +8,7 @@ ___Note:__ Yet to be released changes appear here._
 
 * `FEAT`: return `warnings` from `saveXML` and pass them with `saveXML.done` ([bpmn-io/moddle-xml#83](https://github.com/bpmn-io/moddle-xml/issues/83))
 * `DEPS`: update to `bpmn-moddle@10.4.0`
+* `DEPS`: update to `diagram-js@15.30.1`
 
 ## 18.33.1
 
