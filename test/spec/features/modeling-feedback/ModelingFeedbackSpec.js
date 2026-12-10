@@ -26,6 +26,7 @@ describe('features/modeling - ModelingFeedback', function() {
     ]
   }));
 
+
   it('should indicate error when placing flow elements inside collaboration', inject(
     function(create, canvas, elementFactory, dragging) {
 

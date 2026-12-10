@@ -92,4 +92,5 @@ describe('features/modeling - move connection', function() {
     }));
 
   });
+
 });

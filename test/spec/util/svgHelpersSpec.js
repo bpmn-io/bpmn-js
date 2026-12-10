@@ -26,6 +26,7 @@ describe('test helpers - svgHelpers', function() {
       // then
       expectSvgPath(pathA, pathB, 3);
     });
+
   });
 
 
@@ -57,7 +58,9 @@ describe('test helpers - svgHelpers', function() {
       // then
       expect(equal).to.be.false;
     });
+
   });
+
 
   describe('pathToNumbers', function() {
 

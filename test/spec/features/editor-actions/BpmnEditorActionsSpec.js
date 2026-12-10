@@ -77,6 +77,7 @@ describe('features/editor-actions', function() {
         ]
       }));
 
+
       it('should ignore children of subprocesses', inject(
         function(editorActions, elementRegistry) {
 

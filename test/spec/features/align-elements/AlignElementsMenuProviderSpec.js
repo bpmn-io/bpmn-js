@@ -107,6 +107,7 @@ describe('features/align-elements - popup menu', function() {
     expect(bbox.width).to.eql(20);
     expect(bbox.height).to.eql(20);
   }));
+
 });
 
 

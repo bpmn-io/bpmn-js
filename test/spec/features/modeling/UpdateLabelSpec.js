@@ -168,6 +168,7 @@ describe('features/modeling - update label', function() {
     }
   ));
 
+
   it('should not change text annotation text and bounds', inject(
     function(modeling, elementRegistry) {
 
@@ -192,6 +193,7 @@ describe('features/modeling - update label', function() {
       expectBounds(element, oldBounds, 1);
     }
   ));
+
 
   it('should update group label', inject(function(modeling, elementRegistry) {
 

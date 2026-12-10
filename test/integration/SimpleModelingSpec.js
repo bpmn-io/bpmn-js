@@ -4,7 +4,6 @@ import TestContainer from 'mocha-test-container-support';
 
 describe('scenario - simple modeling', function() {
 
-
   var container;
 
   beforeEach(function() {

@@ -214,8 +214,6 @@ describe('modeling/behavior - drop on connection', function() {
       });
 
 
-
-
       it('should connect start -> target', inject(
         function(modeling, elementRegistry, elementFactory) {
 

@@ -418,6 +418,7 @@ describe('features/modeling - replace connection', function() {
         };
       }));
 
+
       it('should remove invalid connections', inject(function(modeling) {
 
         // given

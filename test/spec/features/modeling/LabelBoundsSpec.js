@@ -31,6 +31,7 @@ describe('label bounds', function() {
     container = TestContainer.get(this);
   });
 
+
   describe('on import', function() {
 
     it('should import simple label process', function() {

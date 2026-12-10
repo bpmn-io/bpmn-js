@@ -459,6 +459,7 @@ describe('features/modeling - create participant', function() {
 
       beforeEach(bootstrapModeler(processDiagramXML, { modules: testModules }));
 
+
       it('should fit participant', inject(
         function(canvas, create, dragging, elementFactory, modeling) {
 

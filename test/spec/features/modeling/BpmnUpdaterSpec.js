@@ -315,6 +315,7 @@ describe('features - bpmn-updater', function() {
         expect(task.businessObject.name).to.equal('');
         expect(getDi(task)).not.to.have.property('label');
       }));
+
     });
 
 
@@ -382,7 +383,6 @@ describe('features - bpmn-updater', function() {
       }));
 
     });
-
 
   });
 

@@ -968,6 +968,7 @@ describe('features/copy-paste', function() {
       'EventBasedGateway_1',
       'IntermediateCatchEvent_1'
     ]));
+
   });
 
 

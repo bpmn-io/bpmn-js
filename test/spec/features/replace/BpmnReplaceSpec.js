@@ -347,7 +347,6 @@ describe('features/replace - bpmn replace', function() {
       }
     }));
 
-
     beforeEach(inject(function(canvas) {
       canvas.setRootElement(canvas.findRoot('SubProcess_Collapsed_plane'));
     }));
@@ -408,6 +407,7 @@ describe('features/replace - bpmn replace', function() {
       expect(newElement).to.exist;
       expect(is(businessObject, 'bpmn:Task')).to.be.true;
     }));
+
   });
 
 
@@ -772,6 +772,7 @@ describe('features/replace - bpmn replace', function() {
         camunda: camundaPackage
       }
     }));
+
 
     it('should keep internal labels',
       inject(function(elementRegistry, bpmnReplace) {
@@ -1839,6 +1840,7 @@ describe('features/replace - bpmn replace', function() {
 
 
   describe('properties', function() {
+
     var copyPropertiesXML = require('../../../fixtures/bpmn/features/replace/copy-properties.bpmn');
 
     beforeEach(bootstrapModeler(copyPropertiesXML, {
@@ -1847,6 +1849,7 @@ describe('features/replace - bpmn replace', function() {
         camunda: camundaPackage
       }
     }));
+
 
     it('should copy properties', inject(function(bpmnReplace, elementRegistry) {
 
@@ -1915,6 +1918,7 @@ describe('features/replace - bpmn replace', function() {
     var diagramXML = require('../../../fixtures/bpmn/features/replace/01_replace.bpmn');
 
     beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
+
 
     it('should have new di', inject(function(elementRegistry, bpmnReplace) {
 

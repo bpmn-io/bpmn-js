@@ -14,6 +14,7 @@ describe('draw - TextRenderer', function() {
 
     beforeEach(bootstrapViewer(diagramXML));
 
+
     it('should expose #createText', inject(function(textRenderer) {
 
       // when

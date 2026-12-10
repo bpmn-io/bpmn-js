@@ -226,7 +226,6 @@ describe('features/keyboard', function() {
 
     });
 
-
   });
 
 });

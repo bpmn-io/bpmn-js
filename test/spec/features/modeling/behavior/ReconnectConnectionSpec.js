@@ -36,6 +36,7 @@ describe('features/modeling - reconnect connection', function() {
       newWaypoints = [ { x: task2Shape.x, y: task2Shape.y + 30 }, dataOutputAssociation.waypoints[1] ];
     });
 
+
     it('should execute', inject(function(modeling) {
 
       // when
@@ -73,6 +74,7 @@ describe('features/modeling - reconnect connection', function() {
       expect(task2Shape.businessObject.dataOutputAssociations).to.include(dataOutputAssociation.businessObject);
 
     }));
+
   });
 
 
@@ -81,6 +83,7 @@ describe('features/modeling - reconnect connection', function() {
     beforeEach(function() {
       newWaypoints = [ dataInputAssociation.waypoints[0], { x: task1Shape.x, y: task1Shape.y - 30 } ];
     });
+
 
     it('should execute', inject(function(modeling) {
 
@@ -116,6 +119,7 @@ describe('features/modeling - reconnect connection', function() {
       expect(task1Shape.businessObject.dataInputAssociations).to.include(dataInputAssociation.businessObject);
       expect(task2Shape.businessObject.dataInputAssociations).to.be.empty;
     }));
+
   });
 
 });

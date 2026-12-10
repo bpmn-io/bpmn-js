@@ -383,6 +383,7 @@ describe('features/modeling - ordering', function() {
         }));
 
       });
+
     });
 
   });
@@ -415,6 +416,7 @@ describe('features/modeling - ordering', function() {
     var diagramXML = require('./data-association.bpmn');
 
     beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
+
 
     it('should render data associations infront of Collaboration', inject(function() {
 

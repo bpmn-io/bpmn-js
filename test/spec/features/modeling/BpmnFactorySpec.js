@@ -116,6 +116,7 @@ describe('features - bpmn-factory', function() {
           expect(dataObjectReference.id).to.match(/^DataObjectReference_/g);
         })
       );
+
     });
 
 
@@ -152,6 +153,7 @@ describe('features - bpmn-factory', function() {
       // expect original not to have been accidently serialized
       expect(result[0].$attrs).to.eql({});
     }));
+
   });
 
 });

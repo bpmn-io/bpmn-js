@@ -137,6 +137,7 @@ describe('features/modeling - remove participant behavior', function() {
 
     beforeEach(bootstrapModeler(processDiagramXML, { modules: testModules }));
 
+
     describe('should transform diagram into process diagram', function() {
 
       it('execute', inject(function(modeling, elementRegistry, canvas) {

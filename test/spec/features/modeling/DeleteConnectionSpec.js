@@ -31,6 +31,7 @@ describe('features/modeling - #removeConnection', function() {
       // then
       expect(sequenceFlow.$parent).to.be.null;
     }));
+
   });
 
 
@@ -50,6 +51,7 @@ describe('features/modeling - #removeConnection', function() {
       // then
       expect(sequenceFlow.$parent).to.eql(parent);
     }));
+
   });
 
 
@@ -69,6 +71,7 @@ describe('features/modeling - #removeConnection', function() {
       // then
       expect(sequenceFlow.$parent).to.be.null;
     }));
+
   });
 
 });

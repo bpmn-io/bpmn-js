@@ -85,9 +85,11 @@ describe('features/modeling - unclaim id', function() {
 
 
   describe('morphing', function() {
+
     var simpleXML = require('../../../../fixtures/bpmn/simple.bpmn');
 
     beforeEach(bootstrapModeler(simpleXML, { modules: testModules }));
+
 
     it('should keep ID of root', inject(function(moddle, modeling) {
 

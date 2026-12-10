@@ -246,6 +246,7 @@ describe('features/snapping - BpmnCreateMoveSnapping', function() {
             y: 140
           });
         }));
+
       });
 
 
@@ -357,6 +358,7 @@ describe('features/snapping - BpmnCreateMoveSnapping', function() {
             y: 180 // 190 snapped to 180
           });
         }));
+
       });
 
     });
@@ -649,6 +651,7 @@ describe('features/snapping - BpmnCreateMoveSnapping', function() {
         participantGfx = elementRegistry.getGraphics(participant);
       }));
 
+
       it('should snap to docking point (incoming connections)', inject(
         function(dragging, elementRegistry, move) {
 
@@ -699,6 +702,7 @@ describe('features/snapping - BpmnCreateMoveSnapping', function() {
           });
         }
       ));
+
     });
 
 
