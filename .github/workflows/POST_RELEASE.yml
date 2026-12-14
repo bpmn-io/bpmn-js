@@ -17,6 +17,8 @@ jobs:
 
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        persist-credentials: false
 
     - name: Use Node.js
       uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
@@ -57,18 +59,46 @@ jobs:
         BPMN_IO_USERNAME: ${{ secrets.BPMN_IO_USERNAME }}
       run: tasks/stages/update-examples
 
+    - name: Create app token
+      id: website-token
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      with:
+        client-id: ${{ vars.BPMN_IO_SYNC_CLIENT_ID }}
+        private-key: ${{ secrets.BPMN_IO_SYNC_PRIVATE_KEY }}
+        repositories: bpmn.io
+        permission-contents: write
+    - name: Get app bot user id
+      id: bot
+      env:
+        GH_TOKEN: ${{ steps.website-token.outputs.token }}
+        APP_SLUG: ${{ steps.website-token.outputs.app-slug }}
+      run: |
+        user_id=$(gh api "/users/${APP_SLUG}[bot]" --jq .id)
+        echo "user-id=$user_id" >> "$GITHUB_OUTPUT"
+
     - name: Update website
       env:
-        BPMN_IO_TOKEN: ${{ secrets.BPMN_IO_TOKEN }}
-        BPMN_IO_EMAIL: ${{ secrets.BPMN_IO_EMAIL }}
-        BPMN_IO_USERNAME: ${{ secrets.BPMN_IO_USERNAME }}
+        GITHUB_TOKEN: ${{ steps.website-token.outputs.token }}
+        GIT_USER_NAME: ${{ steps.website-token.outputs.app-slug }}[bot]
+        GIT_USER_EMAIL: ${{ steps.bot.outputs.user-id }}+${{ steps.website-token.outputs.app-slug }}[bot]@users.noreply.github.com
       run: tasks/stages/update-website
+
+    - name: Create app token for translations
+      id: translations-token
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      with:
+        client-id: ${{ vars.BPMN_IO_SYNC_CLIENT_ID }}
+        private-key: ${{ secrets.BPMN_IO_SYNC_PRIVATE_KEY }}
+        repositories: bpmn-js
+        permission-contents: write
+        permission-pull-requests: write
+        permission-members: read
 
     - name: Update translations
       env:
-        GITHUB_TOKEN: ${{ secrets.BPMN_IO_TOKEN }}
-        BPMN_IO_EMAIL: ${{ secrets.BPMN_IO_EMAIL }}
-        BPMN_IO_USERNAME: ${{ secrets.BPMN_IO_USERNAME }}
+        GITHUB_TOKEN: ${{ steps.translations-token.outputs.token }}
+        GIT_USER_NAME: ${{ steps.translations-token.outputs.app-slug }}[bot]
+        GIT_USER_EMAIL: ${{ steps.bot.outputs.user-id }}+${{ steps.translations-token.outputs.app-slug }}[bot]@users.noreply.github.com
         REVIEWERS: 'bpmn-io/modeling-dev'
         TAG: ${{ env.TAG }}
       run: tasks/stages/update-translations
