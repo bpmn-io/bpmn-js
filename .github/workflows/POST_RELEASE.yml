@@ -37,28 +37,6 @@ jobs:
         PKG: 'bpmn-js@${{ env.TAG }}'
       run: tasks/stages/await-published
 
-    - name: Update integration test
-      env:
-        BPMN_IO_TOKEN: ${{ secrets.BPMN_IO_TOKEN }}
-        BPMN_IO_EMAIL: ${{ secrets.BPMN_IO_EMAIL }}
-        BPMN_IO_USERNAME: ${{ secrets.BPMN_IO_USERNAME }}
-      run: tasks/stages/update-integration-test
-
-    - name: Update demo
-      env:
-        BPMN_IO_TOKEN: ${{ secrets.BPMN_IO_TOKEN }}
-        BPMN_IO_EMAIL: ${{ secrets.BPMN_IO_EMAIL }}
-        BPMN_IO_USERNAME: ${{ secrets.BPMN_IO_USERNAME }}
-        BPMN_IO_DEMO_ENDPOINT: ${{ secrets.BPMN_IO_DEMO_ENDPOINT }}
-      run: tasks/stages/update-demo
-
-    - name: Update examples
-      env:
-        BPMN_IO_TOKEN: ${{ secrets.BPMN_IO_TOKEN }}
-        BPMN_IO_EMAIL: ${{ secrets.BPMN_IO_EMAIL }}
-        BPMN_IO_USERNAME: ${{ secrets.BPMN_IO_USERNAME }}
-      run: tasks/stages/update-examples
-
     - name: Create app token
       id: website-token
       uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
