@@ -32,35 +32,6 @@ jobs:
     - name: Set TAG
       run: echo "TAG=$(git describe --tags --abbrev=0)" >> $GITHUB_ENV
 
-    - name: Wait for published
-      env:
-        PKG: 'bpmn-js@${{ env.TAG }}'
-      run: tasks/stages/await-published
-
-    - name: Create app token
-      id: website-token
-      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-      with:
-        client-id: ${{ vars.BPMN_IO_SYNC_CLIENT_ID }}
-        private-key: ${{ secrets.BPMN_IO_SYNC_PRIVATE_KEY }}
-        repositories: bpmn.io
-        permission-contents: write
-    - name: Get app bot user id
-      id: bot
-      env:
-        GH_TOKEN: ${{ steps.website-token.outputs.token }}
-        APP_SLUG: ${{ steps.website-token.outputs.app-slug }}
-      run: |
-        user_id=$(gh api "/users/${APP_SLUG}[bot]" --jq .id)
-        echo "user-id=$user_id" >> "$GITHUB_OUTPUT"
-
-    - name: Update website
-      env:
-        GITHUB_TOKEN: ${{ steps.website-token.outputs.token }}
-        GIT_USER_NAME: ${{ steps.website-token.outputs.app-slug }}[bot]
-        GIT_USER_EMAIL: ${{ steps.bot.outputs.user-id }}+${{ steps.website-token.outputs.app-slug }}[bot]@users.noreply.github.com
-      run: tasks/stages/update-website
-
     - name: Create app token for translations
       id: translations-token
       uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -71,6 +42,15 @@ jobs:
         permission-contents: write
         permission-pull-requests: write
         permission-members: read
+
+    - name: Get app bot user id
+      id: bot
+      env:
+        GH_TOKEN: ${{ steps.translations-token.outputs.token }}
+        APP_SLUG: ${{ steps.translations-token.outputs.app-slug }}
+      run: |
+        user_id=$(gh api "/users/${APP_SLUG}[bot]" --jq .id)
+        echo "user-id=$user_id" >> "$GITHUB_OUTPUT"
 
     - name: Update translations
       env:
