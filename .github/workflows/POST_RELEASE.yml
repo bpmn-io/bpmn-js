@@ -27,7 +27,7 @@ jobs:
         cache: 'npm'
         
     - name: Setup project
-      uses: bpmn-io/actions/setup@eb6bc0e297d80fa1c7c7404315175df600e43672 # latest
+      uses: bpmn-io/actions/setup@768b75ec653bb11a9f8be6ac2644f410241f47ee # v1
 
     - name: Set TAG
       run: echo "TAG=$(git describe --tags --abbrev=0)" >> $GITHUB_ENV
