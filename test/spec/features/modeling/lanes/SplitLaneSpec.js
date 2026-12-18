@@ -247,6 +247,37 @@ describe('features/modeling - SplitLane', function() {
     beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
 
 
+    it('into one lane', inject(function(elementRegistry, modeling) {
+
+      // given
+      var participantShape = elementRegistry.get('Participant_No_Lane'),
+          oldBounds = getBounds(participantShape);
+
+      // when
+      modeling.splitLane(participantShape, 1);
+
+      var childLanes = getChildLanes(participantShape);
+
+      // then
+
+      // participant has original size
+      expect(participantShape).to.have.bounds(oldBounds);
+
+      // and one child lane, taking up all available space
+      expect(childLanes).to.have.length(1);
+
+      expect(childLanes[0]).to.have.bounds({
+        x: participantShape.x + 30,
+        y: participantShape.y,
+        width: participantShape.width - 30,
+        height: participantShape.height
+      });
+
+      // with participant's direction
+      expect(childLanes[0].di.isHorizontal).to.be.true;
+    }));
+
+
     it('into two lanes', inject(function(elementRegistry, modeling) {
 
       // given
@@ -346,6 +377,37 @@ describe('features/modeling - SplitLane', function() {
     var diagramXML = require('./participant-no-lane-vertical.bpmn');
 
     beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
+
+
+    it('into one lane', inject(function(elementRegistry, modeling) {
+
+      // given
+      var participantShape = elementRegistry.get('Vertical_Participant_No_Lane'),
+          oldBounds = getBounds(participantShape);
+
+      // when
+      modeling.splitLane(participantShape, 1);
+
+      var childLanes = getChildLanes(participantShape);
+
+      // then
+
+      // participant has original size
+      expect(participantShape).to.have.bounds(oldBounds);
+
+      // and one child lane, taking up all available space
+      expect(childLanes).to.have.length(1);
+
+      expect(childLanes[0]).to.have.bounds({
+        x: participantShape.x,
+        y: participantShape.y + 30,
+        width: participantShape.width,
+        height: participantShape.height - 30
+      });
+
+      // with participant's direction
+      expect(childLanes[0].di.isHorizontal).to.be.false;
+    }));
 
 
     it('into two lanes', inject(function(elementRegistry, modeling) {
