@@ -280,6 +280,9 @@ describe('features/modeling/rules - BpmnRules', function() {
     var testXML = require('./BpmnRules.process.bpmn');
 
     beforeEach(bootstrapModeler(testXML, { modules: testModules }));
+    
+     it('should not allow incoming sequence flow to instantiating EventBasedGateway',
+  );
 
 
     it('connect StartEvent_None -> Task', inject(function() {
