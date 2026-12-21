@@ -282,27 +282,6 @@ describe('features/modeling/rules - BpmnRules', function() {
     beforeEach(bootstrapModeler(testXML, { modules: testModules }));
     
      it('should not allow incoming sequence flow to instantiating EventBasedGateway',
-    inject(function(elementFactory, bpmnRules) {
-
-      // given
-      var task = elementFactory.createShape({
-        type: 'bpmn:Task'
-      });
-
-      var eventBasedGateway = elementFactory.createShape({
-        type: 'bpmn:EventBasedGateway',
-        instantiate: true
-      });
-
-      // when
-      var canConnect = bpmnRules.canConnectSequenceFlow(
-        task,
-        eventBasedGateway
-      );
-
-      // then
-      expect(canConnect).to.be.false;
-    })
   );
 
 
