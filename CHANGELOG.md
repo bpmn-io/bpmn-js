@@ -6,6 +6,7 @@ All notable changes to [bpmn-js](https://github.com/bpmn-io/bpmn-js) are documen
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FIX`: do not route combined sequence flow far outside the diagram when deleting an element between nearly parallel flows ([#1969](https://github.com/bpmn-io/bpmn-js/issues/1969))
 * `FEAT`: return `warnings` from `saveXML` and pass them with `saveXML.done` ([bpmn-io/moddle-xml#83](https://github.com/bpmn-io/moddle-xml/issues/83))
 * `DEPS`: update to `bpmn-moddle@10.4.0`
 * `DEPS`: update to `diagram-js@15.30.1`
