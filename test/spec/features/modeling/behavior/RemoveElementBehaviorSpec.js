@@ -247,6 +247,37 @@ describe('features/modeling - remove element behavior', function() {
     });
 
 
+    describe('nearly parallel connections (#1969)', function() {
+
+      var processDiagramXML = require('./RemoveElementBehavior.staircase.bpmn');
+
+      beforeEach(bootstrapModeler(processDiagramXML, { modules: testModules }));
+
+
+      it('should not route far outside of the diagram', inject(function(modeling, elementRegistry) {
+
+        // given
+        var sequenceFlow1 = elementRegistry.get('SequenceFlow1');
+
+        [ 'Task1', 'Task2', 'Task3' ].forEach(function(id) {
+
+          // when
+          modeling.removeShape(elementRegistry.get(id));
+
+          // then
+          // connection stays between its source and target
+          sequenceFlow1.waypoints.forEach(function(waypoint) {
+            expect(waypoint.x).to.be.within(-86, 526);
+            expect(waypoint.y).to.be.within(-83, 403);
+          });
+        });
+
+        expect(sequenceFlow1.target).to.equal(elementRegistry.get('EndEvent1'));
+      }));
+
+    });
+
+
     describe('vertical connection layouting', function() {
 
       var processDiagramXML = require('./RemoveElementBehavior.vertical.diagonal.bpmn');
