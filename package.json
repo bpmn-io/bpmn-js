@@ -65,7 +65,7 @@
     "*.css"
   ],
   "devDependencies": {
-    "@babel/core": "^8.1.4",
+    "@babel/core": "^8.1.9",
     "@bpmn-io/a11y": "^0.1.0",
     "@bpmn-io/theme": "^0.3.0",
     "@rollup/plugin-commonjs": "^29.1.2",
@@ -74,7 +74,7 @@
     "@rollup/plugin-replace": "^6.1.0",
     "@rollup/plugin-terser": "^1.1.0",
     "babel-loader": "^10.1.1",
-    "babel-plugin-istanbul": "^8.0.0",
+    "babel-plugin-istanbul": "^8.0.2",
     "bio-dts": "^0.16.0",
     "bpmn-font": "^0.13.0",
     "camunda-bpmn-moddle": "^4.0.1",
@@ -109,7 +109,7 @@
     "sinon-chai": "^4.0.0",
     "ts-expect": "^1.3.0",
     "typescript": "^5.9.3",
-    "webpack": "^5.113.0"
+    "webpack": "^5.114.1"
   },
   "dependencies": {
     "bpmn-moddle": "^10.4.0",
