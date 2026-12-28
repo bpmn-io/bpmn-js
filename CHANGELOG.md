@@ -7,8 +7,10 @@ All notable changes to [bpmn-js](https://github.com/bpmn-io/bpmn-js) are documen
 ___Note:__ Yet to be released changes appear here._
 
 * `FEAT`: return `warnings` from `saveXML` and pass them with `saveXML.done` ([bpmn-io/moddle-xml#83](https://github.com/bpmn-io/moddle-xml/issues/83))
+* `FEAT`: support number and boolean replacements in `translate` ([bpmn-io/diagram-js#1143](https://github.com/bpmn-io/diagram-js/pull/1143))
+* `FIX`: expose `Injector` eagerly before module initialization ([bpmn-io/diagram-js#1133](https://github.com/bpmn-io/diagram-js/pull/1133), [#1624](https://github.com/bpmn-io/bpmn-js/issues/1624))
 * `DEPS`: update to `bpmn-moddle@10.4.0`
-* `DEPS`: update to `diagram-js@15.30.1`
+* `DEPS`: update to `diagram-js@15.31.0`
 
 ## 18.33.1
 
