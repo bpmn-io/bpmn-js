@@ -212,6 +212,63 @@ describe('features - bpmn-updater', function() {
   });
 
 
+  describe('lanes without participant', function() {
+
+    var diagramXML = require('./BpmnUpdater.lanesWithoutParticipant.bpmn');
+
+    beforeEach(bootstrapModeler(diagramXML, {
+      modules: testModules
+    }));
+
+
+    it('should move lane', inject(function(modeling, elementRegistry) {
+
+      // given
+      var lane = elementRegistry.get('Lane_1'),
+          laneBo = lane.businessObject,
+          laneSet = laneBo.$parent;
+
+      // when
+      modeling.moveElements([ lane ], { x: -50, y: -50 });
+
+      // then
+      expect(laneBo.$parent).to.equal(laneSet);
+      expect(laneSet.lanes).to.include(laneBo);
+
+      expect(getDi(lane).bounds).to.include({ x: 50, y: 250 });
+    }));
+
+
+    it('should move all elements', inject(function(modeling, elementRegistry, canvas) {
+
+      // given
+      var root = canvas.getRootElement(),
+          lane = elementRegistry.get('Lane_1'),
+          laneBo = lane.businessObject,
+          laneSet = laneBo.$parent,
+          taskBo = elementRegistry.get('Task_2').businessObject,
+          process = taskBo.$parent,
+          sequenceFlow = elementRegistry.get('SequenceFlow_1'),
+          sequenceFlowBo = sequenceFlow.businessObject;
+
+      // when
+      modeling.moveElements(root.children, { x: -100, y: -100 }, root);
+
+      // then
+      expect(laneBo.$parent).to.equal(laneSet);
+      expect(laneSet.lanes).to.include(laneBo);
+
+      expect(taskBo.$parent).to.equal(process);
+      expect(process.flowElements).to.include(taskBo);
+
+      expect(sequenceFlowBo.$parent).to.equal(process);
+      expect(process.flowElements).to.include(sequenceFlowBo);
+      expect(getDi(sequenceFlow).waypoint[0]).to.include({ x: 200, y: 275 });
+    }));
+
+  });
+
+
   describe('update embedded label bounds', function() {
 
     var diagramXML = require('./BpmnUpdater.bpmn');
