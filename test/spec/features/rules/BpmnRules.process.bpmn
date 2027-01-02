@@ -28,6 +28,10 @@
     <bpmn2:task id="TargetTask">
       <bpmn2:incoming>SequenceFlow</bpmn2:incoming>
     </bpmn2:task>
+    <bpmn2:eventBasedGateway
+  id="EventBasedGateway_Instantiate"
+  instantiate="true"
+/>
     <bpmn2:sequenceFlow id="SequenceFlow" sourceRef="SourceTask" targetRef="TargetTask" />
     <bpmn2:textAnnotation id="TextAnnotation" />
     <bpmn2:group id="Group" categoryValueRef="CategoryValue" />
@@ -90,6 +94,12 @@
       <bpmndi:BPMNShape id="Activity_1c9pfmg_di" bpmnElement="TargetTask">
         <dc:Bounds x="422" y="89" width="100" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape
+  id="EventBasedGateway_Instantiate_di"
+  bpmnElement="EventBasedGateway_Instantiate"
+>
+  <dc:Bounds x="600" y="89" width="50" height="50" />
+</bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="_BPMNShape_SubProcess_4" bpmnElement="EventSubProcess" isExpanded="true">
         <dc:Bounds x="232" y="410" width="313" height="169" />
       </bpmndi:BPMNShape>
