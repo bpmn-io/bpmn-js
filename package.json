@@ -112,7 +112,7 @@
     "webpack": "^5.114.1"
   },
   "dependencies": {
-    "bpmn-moddle": "^10.4.0",
+    "bpmn-moddle": "^10.6.0",
     "diagram-js": "^15.31.0",
     "diagram-js-direct-editing": "^3.6.0",
     "ids": "^3.0.2",
