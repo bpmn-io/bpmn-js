@@ -2,6 +2,7 @@ import { expect } from 'chai';
 import sinon from 'sinon';
 import {
   bootstrapModeler,
+  getBpmnJS,
   inject
 } from 'test/TestHelper';
 
@@ -208,6 +209,153 @@ describe('features - bpmn-updater', function() {
         expect(diLabel.bounds).to.exist;
       }
     ));
+
+  });
+
+
+  describe('lanes without participant', function() {
+
+    var diagramXML = require('./BpmnUpdater.lanesWithoutParticipant.bpmn');
+
+    beforeEach(bootstrapModeler(diagramXML, {
+      modules: testModules
+    }));
+
+
+    it('should move lane', inject(function(modeling, elementRegistry) {
+
+      // given
+      var lane = elementRegistry.get('Lane_1'),
+          laneBo = lane.businessObject,
+          laneSet = laneBo.$parent;
+
+      // when
+      modeling.moveElements([ lane ], { x: -50, y: -50 });
+
+      // then
+      expect(laneBo.$parent).to.equal(laneSet);
+      expect(laneSet.lanes).to.include(laneBo);
+
+      expect(getDi(lane).bounds).to.include({ x: 50, y: 250 });
+    }));
+
+
+    it('should move all elements', inject(function(modeling, elementRegistry, canvas) {
+
+      // given
+      var root = canvas.getRootElement(),
+          lane = elementRegistry.get('Lane_1'),
+          laneBo = lane.businessObject,
+          laneSet = laneBo.$parent,
+          taskBo = elementRegistry.get('Task_2').businessObject,
+          process = taskBo.$parent,
+          sequenceFlow = elementRegistry.get('SequenceFlow_1'),
+          sequenceFlowBo = sequenceFlow.businessObject;
+
+      // when
+      modeling.moveElements(root.children, { x: -100, y: -100 }, root);
+
+      // then
+      expect(laneBo.$parent).to.equal(laneSet);
+      expect(laneSet.lanes).to.include(laneBo);
+
+      expect(taskBo.$parent).to.equal(process);
+      expect(process.flowElements).to.include(taskBo);
+
+      expect(sequenceFlowBo.$parent).to.equal(process);
+      expect(process.flowElements).to.include(sequenceFlowBo);
+      expect(getDi(sequenceFlow).waypoint[0]).to.include({ x: 200, y: 275 });
+    }));
+
+
+    describe('delete', function() {
+
+      [ 'Task_3', 'SequenceFlow_1', 'Lane_1' ].forEach(function(id) {
+
+        it('should delete <' + id + '>', inject(function(modeling, elementRegistry) {
+
+          // given
+          var element = elementRegistry.get(id),
+              businessObject = element.businessObject,
+              di = getDi(element);
+
+          // when
+          modeling.removeElements([ element ]);
+
+          // then
+          expect(businessObject.$parent).not.to.exist;
+          expect(di.$parent).not.to.exist;
+
+          return expectExported(id, false);
+        }));
+
+
+        it('should undo delete of <' + id + '>', inject(
+          function(modeling, elementRegistry, commandStack) {
+
+            // given
+            var element = elementRegistry.get(id),
+                businessObject = element.businessObject,
+                parent = businessObject.$parent,
+                di = getDi(element),
+                plane = di.$parent;
+
+            modeling.removeElements([ element ]);
+
+            // when
+            commandStack.undo();
+
+            // then
+            expect(businessObject.$parent).to.equal(parent);
+            expect(parent.get(containment(businessObject))).to.include(businessObject);
+
+            expect(di.$parent).to.equal(plane);
+            expect(plane.planeElement).to.include(di);
+
+            return expectExported(id, true);
+          }
+        ));
+
+
+        it('should redo delete of <' + id + '>', inject(
+          function(modeling, elementRegistry, commandStack) {
+
+            // given
+            var element = elementRegistry.get(id),
+                businessObject = element.businessObject,
+                di = getDi(element);
+
+            modeling.removeElements([ element ]);
+            commandStack.undo();
+
+            // when
+            commandStack.redo();
+
+            // then
+            expect(businessObject.$parent).not.to.exist;
+            expect(di.$parent).not.to.exist;
+
+            return expectExported(id, false);
+          }
+        ));
+
+      });
+
+    });
+
+
+    function containment(businessObject) {
+      return businessObject.$instanceOf('bpmn:Lane') ? 'lanes' : 'flowElements';
+    }
+
+    function expectExported(id, exported) {
+      return getBpmnJS().saveXML().then(function(result) {
+        var xml = result.xml;
+
+        expect(xml.includes('id="' + id + '"'), 'semantic element').to.equal(exported);
+        expect(xml.includes('bpmnElement="' + id + '"'), 'DI element').to.equal(exported);
+      });
+    }
 
   });
 
