@@ -973,3 +973,148 @@ describe('modeling/behavior - drop on connection', function() {
   });
 
 });
+
+
+describe('modeling/behavior - drop on connection (bent flows)', function() {
+
+  var diagramXML = require('./DropOnFlowBehavior.bent-flows.bpmn');
+
+  beforeEach(bootstrapModeler(diagramXML, {
+    modules: [
+      moveModule,
+      modelingModule,
+      coreModule
+    ]
+  }));
+
+
+  describe('create', function() {
+
+    it('should not route back into shape (multiple bendpoints inside bbox)', inject(
+      function(modeling, elementRegistry, elementFactory) {
+
+        // given
+        var taskShape = elementFactory.createShape({ type: 'bpmn:Task' }),
+            sequenceFlow = elementRegistry.get('SequenceFlow_Zigzag'),
+            dropPosition = { x: 385, y: 270 }; // zigzag fits into task bounds
+
+        // when
+        var newShape = modeling.createShape(taskShape, dropPosition, sequenceFlow),
+            targetConnection = newShape.outgoing[0];
+
+        // then
+        expect(newShape.incoming).to.eql([ sequenceFlow ]);
+        expect(newShape.outgoing).to.have.length(1);
+
+        expect(sequenceFlow).to.have.waypoints([
+          { x: 188, y: 280 },
+          { x: 335, y: 280 }
+        ]);
+
+        expect(targetConnection).to.have.waypoints([
+          { x: 435, y: 280 },
+          { x: 600, y: 280 }
+        ]);
+      }
+    ));
+
+
+    it('should not route back into shape (bendpoints after drop position inside bbox)', inject(
+      function(modeling, elementRegistry, elementFactory) {
+
+        // given
+        var taskShape = elementFactory.createShape({ type: 'bpmn:Task' }),
+            sequenceFlow = elementRegistry.get('SequenceFlow_Step'),
+            dropPosition = { x: 560, y: 90 }; // step fits into task bounds
+
+        // when
+        var newShape = modeling.createShape(taskShape, dropPosition, sequenceFlow),
+            targetConnection = newShape.outgoing[0];
+
+        // then
+        expect(sequenceFlow).to.have.waypoints([
+          { x: 490, y: 90 },
+          { x: 510, y: 90 }
+        ]);
+
+        expect(targetConnection).to.have.waypoints([
+          { x: 610, y: 120 },
+          { x: 752, y: 120 }
+        ]);
+      }
+    ));
+
+
+    it('should undo', inject(
+      function(modeling, elementRegistry, elementFactory, commandStack) {
+
+        // given
+        var taskShape = elementFactory.createShape({ type: 'bpmn:Task' }),
+            sequenceFlow = elementRegistry.get('SequenceFlow_Zigzag'),
+            originalWaypoints = sequenceFlow.waypoints.slice(),
+            dropPosition = { x: 385, y: 270 };
+
+        modeling.createShape(taskShape, dropPosition, sequenceFlow);
+
+        // when
+        commandStack.undo();
+
+        // then
+        expect(sequenceFlow).to.have.waypoints(originalWaypoints);
+        expect(elementRegistry.get(taskShape.id)).not.to.exist;
+      }
+    ));
+
+  });
+
+
+  describe('move', function() {
+
+    beforeEach(inject(function(dragging) {
+      dragging.setOptions({ manual: true });
+    }));
+
+
+    it('should not route back into shape (multiple bendpoints inside bbox)', inject(
+      function(dragging, move, elementRegistry, selection) {
+
+        // given
+        var task = elementRegistry.get('Task_3'),
+            sequenceFlow = elementRegistry.get('SequenceFlow_Zigzag'),
+            sequenceFlowGfx = elementRegistry.getGraphics(sequenceFlow);
+
+        // when
+        selection.select(task);
+
+        move.start(canvasEvent({ x: 200, y: 440 }), task);
+
+        dragging.hover({
+          element: sequenceFlow,
+          gfx: sequenceFlowGfx
+        });
+
+        dragging.move(canvasEvent({ x: 385, y: 270 }));
+
+        dragging.end();
+
+        // then
+        var targetConnection = task.outgoing[0];
+
+        expect(task.incoming).to.eql([ sequenceFlow ]);
+        expect(task.outgoing).to.have.length(1);
+
+        expect(sequenceFlow).to.have.waypoints([
+          { x: 188, y: 280 },
+          { x: 335, y: 280 }
+        ]);
+
+        expect(targetConnection).to.have.waypoints([
+          { x: 435, y: 280 },
+          { x: 600, y: 280 }
+        ]);
+      }
+    ));
+
+  });
+
+});
