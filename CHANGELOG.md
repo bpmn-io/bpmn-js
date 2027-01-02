@@ -6,6 +6,7 @@ All notable changes to [bpmn-js](https://github.com/bpmn-io/bpmn-js) are documen
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FEAT`: add context pad action to create a single lane in a participant ([#2257](https://github.com/bpmn-io/bpmn-js/issues/2257))
 * `FEAT`: return `warnings` from `saveXML` and pass them with `saveXML.done` ([bpmn-io/moddle-xml#83](https://github.com/bpmn-io/moddle-xml/issues/83))
 * `FEAT`: support number and boolean replacements in `translate` ([bpmn-io/diagram-js#1143](https://github.com/bpmn-io/diagram-js/pull/1143))
 * `FEAT`: improve import and save performance in various cases

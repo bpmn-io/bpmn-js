@@ -17,11 +17,16 @@ import {
 } from 'lib/util/ModelUtil';
 
 import {
+  getChildLanes
+} from 'lib/features/modeling/util/LaneUtil';
+
+import {
   createCanvasEvent as canvasEvent
 } from '../../../util/MockEvents';
 
 import contextPadModule from 'lib/features/context-pad';
 import coreModule from 'lib/core';
+import labelEditingModule from 'lib/features/label-editing';
 import modelingModule from 'lib/features/modeling';
 import replaceMenuModule from 'lib/features/popup-menu';
 import createModule from 'diagram-js/lib/features/create';
@@ -399,6 +404,123 @@ describe('features - context-pad', function() {
         '!connect'
       ]);
     }));
+
+  });
+
+
+  describe('add lane', function() {
+
+    describe('participant without lanes', function() {
+
+      var diagramXML = require('../modeling/lanes/participant-no-lane.bpmn');
+
+      beforeEach(bootstrapModeler(diagramXML, {
+        modules: testModules.concat(labelEditingModule)
+      }));
+
+
+      it('should add single lane', inject(function(contextPad, elementRegistry) {
+
+        // given
+        var participant = elementRegistry.get('Participant_No_Lane'),
+            startEvent = elementRegistry.get('StartEvent_1');
+
+        contextPad.open(participant);
+
+        // when
+        contextPad.trigger('click', padEvent('lane-add'));
+
+        // then
+        var lanes = getChildLanes(participant);
+
+        expect(lanes).to.have.length(1);
+
+        expect(lanes[0].businessObject.flowNodeRef).to.eql([
+          startEvent.businessObject
+        ]);
+      }));
+
+
+      it('should update entries after lane got added', inject(function(contextPad, elementRegistry) {
+
+        // given
+        var participant = elementRegistry.get('Participant_No_Lane');
+
+        contextPad.open(participant);
+
+        // assume
+        expect(padEntry(contextPad.getPad(participant).html, 'lane-add')).to.exist;
+
+        // when
+        contextPad.trigger('click', padEvent('lane-add'));
+
+        // then
+        var pad = contextPad.getPad(participant).html;
+
+        expect(padEntry(pad, 'lane-add')).not.to.exist;
+        expect(padEntry(pad, 'lane-divide-two')).to.exist;
+      }));
+
+
+      it('should allow to name added lane', inject(
+        function(contextPad, directEditing, elementRegistry, eventBus) {
+
+          // given
+          var participant = elementRegistry.get('Participant_No_Lane');
+
+          contextPad.open(participant);
+          contextPad.trigger('click', padEvent('lane-add'));
+
+          var lane = getChildLanes(participant)[0];
+
+          // when
+          eventBus.fire('element.dblclick', { element: lane });
+
+          directEditing._textbox.content.innerText = 'Clerk';
+          directEditing.complete();
+
+          // then
+          expect(lane.businessObject.name).to.equal('Clerk');
+          expect(participant.businessObject.name).to.equal('Participant_No_Lane');
+        }
+      ));
+
+    });
+
+
+    describe('participant with lane', function() {
+
+      var diagramXML = require('../modeling/lanes/participant-lane.bpmn');
+
+      beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
+
+
+      it('should not be available', inject(function(contextPad, elementRegistry) {
+
+        // given
+        var participant = elementRegistry.get('Participant_Lane');
+
+        // when
+        contextPad.open(participant);
+
+        // then
+        expect(padEntry(contextPad.getPad(participant).html, 'lane-add')).not.to.exist;
+      }));
+
+
+      it('should not be available on lane', inject(function(contextPad, elementRegistry) {
+
+        // given
+        var lane = elementRegistry.get('Lane');
+
+        // when
+        contextPad.open(lane);
+
+        // then
+        expect(padEntry(contextPad.getPad(lane).html, 'lane-add')).not.to.exist;
+      }));
+
+    });
 
   });
 
